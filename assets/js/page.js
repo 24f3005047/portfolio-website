@@ -114,7 +114,13 @@
     } else if (el) y = RESTS[parts.indexOf(el)] * screen;
     else if (live()) y = turn * screen;
     else y = scrollY + parts[turn < 0.6 ? 0 : turn < 1.82 ? 1 : 2].getBoundingClientRect().top;
-    scrollTo({ top: y, behavior: 'instant' });
+    try {
+      scrollTo({ top: y, behavior: 'instant' });
+    } catch {                                           // Safari before 15.4 knows no 'instant'
+      root.style.scrollBehavior = 'auto';
+      scrollTo(0, y);
+      root.style.scrollBehavior = '';
+    }
     place.y = scrollY;
   };
 
