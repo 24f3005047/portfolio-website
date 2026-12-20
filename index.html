@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en" class="no-gl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Om Shiv Verma: websites for businesses</title>
+<meta name="description" content="Om Shiv Verma builds websites and web apps, and studies data science at IIT Madras. See Sangam Fabricators, Trekking Management, Nail Art Studio and more.">
+<meta name="theme-color" content="#081626">
+<meta name="color-scheme" content="only light">
+<!-- The site's address. Vercel puts the real one here when it publishes the site (see vercel.json). -->
+<link rel="canonical" href="https://om-shiv-verma.vercel.app/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://om-shiv-verma.vercel.app/">
+<meta property="og:title" content="Om Shiv Verma: websites for businesses">
+<meta property="og:description" content="Every light on these hills is a line of code I have written.">
+<meta property="og:image" content="https://om-shiv-verma.vercel.app/assets/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The name Om Shiv Verma behind dark blue hills covered in small warm lights.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preload" href="assets/fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+<script src="assets/js/start.js"></script>
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/print.css" media="print">
+<script src="assets/js/data.js" defer></script>
+<script src="assets/js/statue.js" defer></script>
+<script src="assets/js/page.js" defer></script>
+<script src="assets/js/field.js" defer></script>
+<script src="assets/js/scene.js" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Om Shiv Verma",
+  "url": "https://om-shiv-verma.vercel.app/",
+  "description": "Builds websites and web apps. Studies data science at IIT Madras.",
+  "affiliation": { "@type": "CollegeOrUniversity", "name": "Indian Institute of Technology Madras" },
+  "knowsAbout": ["Web development", "HTML", "CSS", "JavaScript", "Python", "Flask", "Data science"],
+  "sameAs": ["https://www.linkedin.com/in/om-shiv-verma/", "https://github.com/24f3005047"]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#work">Skip to the work</a>
+
+<header class="bar">
+  <a class="bar__name" href="#top" translate="no">Om Shiv Verma</a>
+  <nav aria-label="Main">
+    <a href="#work">Work</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+  <!-- Night, morning, charts, statue: one canvas stays in place while this part scrolls by. -->
+  <div class="scene" id="top">
+    <div class="stage">
+      <div class="sky" aria-hidden="true">
+        <i data-hour="night"></i><i data-hour="first"></i><i data-hour="sunrise"></i><i data-hour="day"></i>
+      </div>
+      <h1 class="name" translate="no"><span>Om Shiv</span> <span>Verma</span></h1>
+      <canvas id="field" aria-hidden="true"></canvas>
+      <div class="ring" aria-hidden="true"></div>
+      <div class="peek" aria-hidden="true"><code translate="no"></code><span translate="no"></span></div>
+    </div>
+
+    <div class="over">
+      <div class="hero is-here">
+        <div class="hero__lead">
+          <p class="lead">I build websites for businesses, and study data science at IIT&nbsp;Madras.</p>
+          <p class="actions">
+            <a class="button" href="#work">See my work</a>
+            <a class="button button--quiet" href="https://www.linkedin.com/in/om-shiv-verma/"><span>Message me on&nbsp;</span>LinkedIn</a>
+          </p>
+        </div>
+        <div class="hero__note">
+          <p>Every light on these hills is a line of code from my public GitHub. There are <span data-stat="lines">7,469</span> so far. <span class="if-live"><span class="if-mouse">Point at one</span><span class="if-touch">Tap one</span> to read it.</span></p>
+          <button class="link" type="button" data-pick>Read a random line</button>
+          <p class="sr" id="line-spoken" aria-live="polite"></p>
+        </div>
+      </div>
+
+      <section class="sorted" id="sorted" aria-labelledby="sorted-h">
+        <div class="sorted__in">
+          <div class="sorted__head">
+            <h2 id="sorted-h">The same lights, sorted</h2>
+            <div class="segment" role="group" aria-label="Sort the lines">
+              <button type="button" data-sort="language" aria-pressed="true">By language</button>
+              <button type="button" data-sort="project" aria-pressed="false">By project</button>
+              <button type="button" data-sort="hour" aria-pressed="false">By hour</button>
+            </div>
+          </div>
+          <div class="sorted__say">
+            <div class="swap findings" aria-live="polite">
+              <p data-view="language" class="is-on"><span data-stat="web-share">93%</span> is HTML, CSS and JavaScript, the languages of the web. The rest is Python.</p>
+              <p data-view="project">About two lines in three belong to one website, Sangam Fabricators.</p>
+              <p data-view="hour">I work late. The hour before midnight has the most lines, and <span data-stat="late-commits">42</span> of my <span data-stat="commits">77</span>&nbsp;commits.</p>
+            </div>
+            <ul class="key" aria-hidden="true"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Python</li></ul>
+          </div>
+          <div class="chart">
+            <ul class="labels is-on" data-view="language">
+              <li data-index="0"><b>HTML</b> <span data-stat="lang-html">2,895</span></li>
+              <li data-index="1"><b>CSS</b> <span data-stat="lang-css">2,039</span></li>
+              <li data-index="2"><b>JavaScript</b> <span data-stat="lang-javascript">2,035</span></li>
+              <li data-index="3"><b>Python</b> <span data-stat="lang-python">500</span></li>
+            </ul>
+            <ul class="labels" data-view="project">
+              <li data-index="4"><b>Sangam Fabricators</b> <span>4,903</span></li>
+              <li data-index="0"><b>Trekking Management</b> <span>1,393</span></li>
+              <li data-index="3"><b>Nail Art Studio</b> <span>984</span></li>
+              <li data-index="1"><b>Stone Paper Scissors</b> <span>115</span></li>
+              <li data-index="2"><b>Tic Tac Toe</b> <span>74</span></li>
+            </ul>
+            <ul class="labels labels--hours" data-view="hour" aria-hidden="true">
+              <li data-hour="6">6&nbsp;am</li>
+              <li data-hour="12">Noon</li>
+              <li data-hour="18">6&nbsp;pm</li>
+              <li data-hour="0">Midnight</li>
+              <li data-hour="23" class="is-peak"><b>11&nbsp;pm</b></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="lead-in" id="work" aria-labelledby="sangam-h">
+        <div class="lead-in__in">
+          <div class="lead-in__text">
+            <h2 id="sangam-h" translate="no">Sangam Fabricators</h2>
+            <p class="lead">A website for a workshop in Lucknow that makes fibre statues and wedding gates to order.</p>
+            <p class="fine">The statue is drawn with <span data-stat="lead-lines">4,903</span> dots, one for each line of code in the site.<span class="if-mouse if-live"> Point at a dot to read its line.</span></p>
+            <p class="actions"><a class="button button--ink" href="https://github.com/24f3005047/sangam-fabricators">Read the code<span class="sr"> of Sangam Fabricators</span></a></p>
+          </div>
+          <div class="lead-in__figure">
+            <img class="if-still" src="assets/img/statue.webp" width="900" height="1216" alt="A seated statue of Shiva, drawn with small dots." loading="lazy">
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <section class="reel" aria-label="Sangam Fabricators, in use">
+    <figure class="film film--wide">
+      <video src="assets/media/sangam-making.mp4" poster="assets/media/sangam-making.webp" width="1728" height="1080" muted loop playsinline preload="none" aria-label="Screen recording: as the page scrolls, a line drawing of a Shiva statue fills in as a white cast and then as the finished bronze."></video>
+      <figcaption>
+        <p>Scrolling the site turns a line drawing into a fibre cast, then into the finished statue.</p>
+      </figcaption>
+    </figure>
+
+    <div class="reel__pair">
+      <figure class="film" data-reveal>
+        <video src="assets/media/sangam-size.mp4" poster="assets/media/sangam-size.webp" width="1440" height="840" muted loop playsinline preload="none" aria-label="Screen recording: a slider changes the height of a statue from 2 to 35 feet, next to the outline of a person."></video>
+        <figcaption>
+          <p>Buyers drag a slider to see a statue at any height from 2 to 35&nbsp;feet, next to a person for scale.</p>
+        </figcaption>
+      </figure>
+      <figure class="reel__phone" data-reveal>
+        <img src="assets/media/sangam-phone.webp" width="780" height="1688" alt="The opening page on a phone: a bronze Ganesha in front of a ring of light, with the button Get a quote." loading="lazy">
+        <figcaption><p>On a phone, the first thing you meet is a Ganesha you can turn.</p></figcaption>
+      </figure>
+    </div>
+
+    <p class="reel__say">There is no server to look after. Each enquiry opens a WhatsApp chat with the message already written.</p>
+
+    <div class="log">
+      <h3>Built in <span data-stat="lead-commits">47</span> commits</h3>
+      <p>Each dot is one saved change to the code.</p>
+      <!-- log: written by tools/build_data.py -->
+      <div class="log__dots" aria-hidden="true"><i style="--x:0.0000;--n:0"></i><i style="--x:0.0105;--n:0"></i><i style="--x:0.0211;--n:0"></i><i style="--x:0.0316;--n:0"></i><i style="--x:0.0421;--n:0"></i><i style="--x:0.0526;--n:0"></i><i style="--x:0.0526;--n:1"></i><i class="is-key" style="--x:0.0632;--n:0"></i><i style="--x:0.0632;--n:1"></i><i style="--x:0.0737;--n:0"></i><i style="--x:0.0842;--n:0"></i><i style="--x:0.0947;--n:0"></i><i style="--x:0.0947;--n:1"></i><i class="is-key" style="--x:0.1158;--n:0"></i><i style="--x:0.1158;--n:1"></i><i style="--x:0.1263;--n:0"></i><i style="--x:0.1474;--n:0"></i><i style="--x:0.1579;--n:0"></i><i style="--x:0.1579;--n:1"></i><i style="--x:0.1684;--n:0"></i><i style="--x:0.1789;--n:0"></i><i style="--x:0.1895;--n:0"></i><i class="is-key" style="--x:0.2000;--n:0"></i><i style="--x:0.2000;--n:1"></i><i style="--x:0.2105;--n:0"></i><i style="--x:0.2105;--n:1"></i><i style="--x:0.2211;--n:0"></i><i style="--x:0.2316;--n:0"></i><i style="--x:0.2526;--n:0"></i><i style="--x:0.2737;--n:0"></i><i style="--x:0.2842;--n:0"></i><i style="--x:0.2842;--n:1"></i><i style="--x:0.2947;--n:0"></i><i style="--x:0.3053;--n:0"></i><i style="--x:0.3158;--n:0"></i><i style="--x:0.3474;--n:0"></i><i style="--x:0.3579;--n:0"></i><i style="--x:0.3684;--n:0"></i><i style="--x:0.3789;--n:0"></i><i style="--x:0.3789;--n:1"></i><i class="is-key" style="--x:0.4842;--n:0"></i><i class="is-key" style="--x:0.9895;--n:0"></i><i style="--x:0.9895;--n:1"></i><i style="--x:0.9895;--n:2"></i><i style="--x:0.9895;--n:3"></i><i style="--x:0.9895;--n:4"></i><i style="--x:1.0000;--n:0"></i></div>
+      <p class="log__ends"><span>16 September</span><span>20 December 2026</span></p>
+      <!-- /log -->
+      <ol class="log__notes">
+        <li><time datetime="2026-09-22">22 September</time> The 3D Ganesha</li>
+        <li><time datetime="2026-09-27">27 September</time> Security headers and a 404&nbsp;page</li>
+        <li><time datetime="2026-10-05">5 October</time> Checks on the enquiry form</li>
+        <li><time datetime="2026-11-01">1 November</time> Form labels for screen readers</li>
+        <li><time datetime="2026-12-19">19 December</time> The size slider, search and a light theme</li>
+      </ol>
+    </div>
+  </section>
+
+  <div class="day">
+    <section class="trek" id="trekking" aria-labelledby="trek-h">
+      <div class="trek__text">
+        <h2 id="trek-h" data-reveal>Trekking Management</h2>
+        <p class="lead" data-reveal>A web app that keeps treks, bookings, guides and trekkers in one place. Each person sees only what their role allows.</p>
+        <div class="segment" role="group" aria-label="See the app as" data-reveal>
+          <button type="button" data-role-tab="trekker" aria-pressed="true">Trekker</button>
+          <button type="button" data-role-tab="staff" aria-pressed="false">Staff</button>
+          <button type="button" data-role-tab="admin" aria-pressed="false">Admin</button>
+        </div>
+        <div class="swap trek__roles" aria-live="polite">
+          <p data-role="trekker" class="is-on"><b class="if-no-js">Trekker: </b>Searches by place and difficulty, books a slot, cancels it and looks back at past treks.</p>
+          <p data-role="staff"><b class="if-no-js">Staff: </b>Sees the treks assigned to them, updates slots and status, and checks who is coming.</p>
+          <p data-role="admin"><b class="if-no-js">Admin: </b>Adds and edits treks, approves staff, blocks accounts and sees every booking.</p>
+        </div>
+        <p class="fine">Python and Flask, with SQLAlchemy, SQLite, Jinja2 and Bootstrap. I built it for a course in my degree. The treks and people on these screens are sample data.</p>
+        <p><a class="link link--alone" href="https://github.com/24f3005047/trekking-management-application-">Read the code<span class="sr"> of Trekking Management</span></a></p>
+      </div>
+      <div class="trek__screens">
+        <img data-role="trekker" class="is-on" src="assets/media/trek-trekker.webp" width="1800" height="1200" alt="The trekker page: a table of open treks, each with a link to book." loading="lazy">
+        <img data-role="staff" src="assets/media/trek-staff.webp" width="1800" height="1200" alt="The staff page: a table of assigned treks with links to edit slots, status and participants." loading="lazy">
+        <img data-role="admin" src="assets/media/trek-admin.webp" width="1800" height="1200" alt="The admin page: totals for treks, bookings, staff and trekkers, and buttons to manage each." loading="lazy">
+      </div>
+    </section>
+
+    <section class="nail" id="nail" aria-labelledby="nail-h">
+      <div class="nail__text">
+        <h2 id="nail-h" translate="no">Nail Art Studio</h2>
+        <div class="nail__more">
+          <p class="lead">One page for a nail studio and academy in Lucknow: services, prices, courses and a booking form that opens WhatsApp.</p>
+          <p><a class="link link--alone" href="https://github.com/24f3005047/nail-art-studio">Read the code<span class="sr"> of Nail Art Studio</span></a></p>
+        </div>
+      </div>
+      <div class="nail__screens">
+        <img class="nail__desk" src="assets/media/nail-desktop.webp" width="1800" height="1125" alt="The opening page: the studio's name beside a bottle of red nail polish being poured." loading="lazy">
+        <img class="nail__phone" src="assets/media/nail-phone.webp" width="780" height="1688" alt="The same page on a phone, with the buttons Book appointment and Call studio." loading="lazy">
+        <img class="nail__phone nail__phone--two" src="assets/media/nail-booking.webp" width="780" height="1688" alt="The booking section on a phone, headed Book your appointment." loading="lazy">
+      </div>
+    </section>
+
+    <section class="play" id="play" aria-labelledby="play-h">
+      <div class="play__head">
+        <h2 id="play-h" data-reveal>Stone, paper, scissors</h2>
+        <p class="lead" data-reveal>My version of the game is <span data-stat="project-1">115</span> lines long, so each shape here is drawn with <span data-stat="project-1">115</span>&nbsp;dots.</p>
+      </div>
+      <div class="play__board">
+        <canvas aria-hidden="true"></canvas>
+        <p class="play__side"><span>You</span> <b data-score="you">0</b></p>
+        <div class="play__middle">
+          <p class="play__say" aria-live="polite">Pick a shape to start.</p>
+          <p class="fine">Draws <span data-score="draws">0</span></p>
+        </div>
+        <p class="play__side"><span>Computer</span> <b data-score="computer">0</b></p>
+      </div>
+      <div class="play__controls">
+        <button class="button button--ink" type="button" data-throw="0">Stone</button>
+        <button class="button button--ink" type="button" data-throw="1">Paper</button>
+        <button class="button button--ink" type="button" data-throw="2">Scissors</button>
+        <button class="link" type="button" data-many>Play 1,000 rounds for me</button>
+      </div>
+      <noscript><p class="play__code">The game needs JavaScript, and it is switched off in this browser.</p></noscript>
+      <p class="play__code fine">The original code: <a class="link" href="https://github.com/24f3005047/stone-paper-scissor-game">Stone Paper Scissors</a> and <a class="link" href="https://github.com/24f3005047/tic-tac-toe-game">Tic Tac Toe</a>.</p>
+    </section>
+
+    <section class="offer" id="services" aria-labelledby="offer-h">
+      <h2 id="offer-h">What I can build for you</h2>
+      <ul>
+        <li>
+          <h3>A website for your business</h3>
+          <p>It shows what you sell, works on every screen and sends enquiries to your WhatsApp.</p>
+          <p class="fine">I did this for <a class="link" href="#work">Sangam Fabricators</a> and <a class="link" href="#nail">Nail Art Studio</a>.</p>
+        </li>
+        <li>
+          <h3>A web app with accounts</h3>
+          <p>People sign in, see what their role allows and work from the same database.</p>
+          <p class="fine">I did this for <a class="link" href="#trekking">Trekking Management</a>.</p>
+        </li>
+        <li>
+          <h3>Charts people can explore</h3>
+          <p>Your numbers on a page where readers can sort them, filter them and look closer.</p>
+          <p class="fine">I did this with <a class="link" href="#sorted">the lights</a> on this page.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="about" id="about" aria-labelledby="about-h">
+      <h2 id="about-h">About me</h2>
+      <div class="about__text">
+        <p class="lead">I’m Om Shiv Verma, a student at IIT&nbsp;Madras. I’m working towards a BS in Data Science and Applications and expect to graduate in&nbsp;2028.</p>
+        <p class="lead">I’m also a Google Gemini Ambassador.</p>
+      </div>
+      <dl class="tools">
+        <div><dt>For pages</dt><dd translate="no">HTML, CSS, JavaScript, Tailwind&nbsp;CSS, Bootstrap, anime.js</dd></div>
+        <div><dt>For apps and data</dt><dd translate="no">Python, Flask, SQLAlchemy, SQLite, Jinja2</dd></div>
+        <div><dt>For this page</dt><dd translate="no">HTML, CSS, JavaScript, WebGL2</dd></div>
+      </dl>
+    </section>
+  </div>
+
+  <section class="contact" id="contact" aria-labelledby="contact-h">
+    <div class="stage"><div class="sky" aria-hidden="true"><i data-hour="dusk"></i></div></div>
+    <div class="contact__text">
+      <h2 id="contact-h">Write to me</h2>
+      <p class="lead">Tell me what you want to build. I’m usually up at 11&nbsp;pm.</p>
+      <p class="actions">
+        <a class="button button--ink" href="https://www.linkedin.com/in/om-shiv-verma/">Message me on LinkedIn</a>
+        <a class="button button--line" href="https://github.com/24f3005047">See my GitHub</a>
+      </p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>© 2026 Om Shiv Verma</p>
+  <p>The lights were counted from my <a class="link" href="https://github.com/24f3005047?tab=repositories">public GitHub repositories</a> on <time data-stat="date" datetime="2026-12-20">20 December 2026</time>. The type is <a class="link" href="https://github.com/github/mona-sans">Mona Sans</a>. The mountains in Trekking Management are <a class="link" href="https://unsplash.com/photos/annapurna-mountain-peaks-in-nepal-g30P1zcOzXo">a photo by Daniel Leone</a>, and the 3D Ganesha is <a class="link" href="https://sketchfab.com/3d-models/antique-ganesha-46f25917718e48338536689c48b160d5">a model by inciprocal</a>.</p>
+</footer>
+</body>
+</html>

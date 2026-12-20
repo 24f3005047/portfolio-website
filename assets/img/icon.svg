@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0e2740"/><stop offset="1" stop-color="#3a6a8e"/></linearGradient>
+    <clipPath id="c"><rect width="64" height="64" rx="14"/></clipPath>
+  </defs>
+  <g clip-path="url(#c)">
+    <path fill="url(#s)" d="M0 0h64v64H0z"/>
+    <ellipse cx="32" cy="31" rx="19" ry="16.5" fill="none" stroke="#f4efe4" stroke-width="9.5"/>
+    <path fill="#081626" d="M0 45c10-7 21-8 32-4s21 5 32-1v24H0z"/>
+    <circle cx="42" cy="53" r="4.6" fill="#ffb950"/>
+  </g>
+</svg>

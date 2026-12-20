@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://om-shiv-verma.vercel.app/sitemap.xml

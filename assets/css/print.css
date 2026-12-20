@@ -1,0 +1,68 @@
+/* The page on paper: dark text on white, smaller pictures, no empty pages, and the address
+   written out after each link. index.html loads this only for printing. */
+
+@page { margin: 14mm 15mm; }
+* { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+:root { --edge: 0px; --rim: 0px; --between: 0px; --ink-2: #33444f; }
+html, body { background: #fff !important; }
+body { font-size: 10.5pt; line-height: 1.5; }
+h2 { font-size: 24pt; }
+.lead, .hero .lead, .about .lead, .reel__say { max-width: none; font-size: 13pt; line-height: 1.35; letter-spacing: 0; }
+.fine, .reel figcaption, .foot, .tools { font-size: 9.5pt; line-height: 1.45; }
+
+/* Useful on a screen only. */
+.skip, .bar, .sky, .ring, .peek, #field, .hero__note, .sorted, .segment, .log, .play,
+.if-live, .contact .stage, .nail__phone--two, .hero .button[href^="#"], .scene .stage::after { display: none !important; }
+
+/* Nothing is pinned, layered or faded on paper. */
+.scene, .stage, .name, .over, .hero, .hero__lead, .lead-in, .lead-in__in,
+.reel, .reel__say, .day, .trek, .offer, .about, .contact, .contact__text, .foot {
+  position: static !important; width: auto !important; height: auto !important; min-height: 0 !important;
+  margin: 0 !important; padding: 0 !important; overflow: visible !important;
+  opacity: 1 !important; transform: none !important; background: none !important; color: var(--ink) !important;
+}
+[data-reveal] { opacity: 1 !important; transform: none !important; }
+.hero { margin-top: 4mm !important; }
+.lead-in { margin-top: 20mm !important; }
+.trek, .offer { break-before: page; }
+.nail, .about, .contact, .foot { margin-top: 11mm !important; }
+h2, h3 { break-after: avoid; }
+figure, .lead-in, .reel__pair, .trek, .nail, .offer li, .about, .contact, .foot { break-inside: avoid; }
+
+/* Links */
+.actions, .hero .actions, .contact .actions { display: block; margin-top: 4mm; }
+.button, .hero .button { display: block; min-height: 0; padding: 0; background: none !important; box-shadow: none; color: var(--ink) !important; font-size: 10.5pt; line-height: 1.6; white-space: normal; }
+.button[href^="http"]::after, .link--alone[href^="http"]::after { content: ': ' attr(href); font-weight: 400; overflow-wrap: anywhere; }
+.link--alone { padding: 0; text-decoration: none; }
+
+/* Sections */
+.name { font-size: 19.4mm; white-space: nowrap; }
+.lead-in__in { display: grid !important; grid-template: auto / minmax(0, 3fr) minmax(0, 5fr) !important; gap: 10mm !important; align-items: center !important; }
+.if-still { display: block !important; width: 100% !important; max-height: none !important; }
+.film--wide video { border-radius: 3mm; }
+.film--wide figcaption, .reel figcaption { padding: 2mm 0 0; }
+.reel figcaption p { max-width: none; padding: 0; }
+.reel__pair { grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); gap: 0 8mm; padding: 7mm 0 0; }
+.reel__pair video { border-radius: 3mm; }
+.reel__phone img { border-radius: 4mm; }
+.reel__say { margin-top: 7mm !important; }
+.trek { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 4fr); gap: 8mm; align-items: start; }
+.trek__text > * + *, .trek__text > .trek__roles, .trek__text > p:last-child { margin-top: 3mm; }
+.trek__screens { border-radius: 3mm; }
+.js .swap { display: block; }
+.js .swap > * { opacity: 1; visibility: visible; }
+.js .swap > * + * { margin-top: 1mm; }
+.js .if-no-js { display: inline; }
+.nail { --out-x: 0px; --in: 8mm; padding-top: 8mm; border-radius: 4mm; }
+.nail__text { grid-template-columns: minmax(0, 4fr) minmax(0, 5fr); gap: 8mm; }
+.nail__more > * + * { margin-top: 3mm; }
+.nail__screens { margin-top: 7mm; }
+.nail__phone { border-radius: 4mm; }
+.offer ul { margin-top: 6mm; }
+.offer li { gap: 1mm 8mm; padding: 4mm 0; }
+.offer h3 { font-size: 15pt; }
+.about { gap: 6mm 8mm; }
+.tools { gap: 6mm; margin-top: 0; }
+.contact .lead { margin-top: 3mm; }
+.foot { display: block; padding-top: 4mm !important; border-top: 1px solid var(--rule); }
+.foot p:first-child { color: var(--ink); }
