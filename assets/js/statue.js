@@ -1,6 +1,6 @@
 /*
   The statue on this page: 4,903 dots placed by weighted Voronoi stippling, denser
-  where the picture is darker. Drawn from the cast in the Sangam Fabricators project
+  where the picture is darker. Drawn from the cast in the Krishna Fiber project
   (assets/images/making-fibre.webp). x and y are 16-bit shares of the width and height,
   r is the dot radius in hundredths.
 */

@@ -9,7 +9,7 @@
     0.3  first light, mist rises
     1.2  the charts, held in place
     1.9  the dots leave for the statue
-    2.5  Sangam Fabricators, held in place
+    2.5  Krishna Fiber, held in place
     2.9  the page moves on
 */
 (() => {
@@ -181,7 +181,7 @@
 
   /* ------------------------------------------------------------ the statue */
 
-  // Pairs every line of Sangam with a dot at the same height in the statue,
+  // Pairs every line of the lead project (Krishna Fiber) with a dot at the same height in the statue,
   // so the dots move together and their paths rarely cross.
   let statue = null;
   const castStatue = () => {
@@ -189,8 +189,7 @@
     if (!M || statue) return;
     const at = new Uint16Array(bytes(M.xy).buffer);
     const radius = bytes(M.r);
-    const sangam = D.projects.indexOf('Sangam Fabricators');
-    const own = order.project.find((list) => F.project[list[0]] === sangam);
+    const own = order.project.find((list) => F.project[list[0]] === D.lead);
     const disc = own.map((i, n) => ({ i, x: Math.cos(n * GOLDEN) * Math.sqrt(n + 0.5), y: Math.sin(n * GOLDEN) * Math.sqrt(n + 0.5) }));
     const dots = own.map((_, n) => {
       const k = Math.floor((n * M.count) / own.length);
@@ -292,7 +291,9 @@
     written.clear();
     closePeek();
   };
-  const fits = () => [[sorted, $('.sorted__say')], [lead, $('.lead-in__text')]].every(([panel, text]) => text.offsetTop + text.offsetHeight <= panel.clientHeight)
+  // The text may spill out of its grid row, so its own height counts, not the row's.
+  const bottom = (el) => el.offsetTop + Math.max(el.offsetHeight, el.scrollHeight);
+  const fits = () => [[sorted, $('.sorted__say')], [lead, $('.lead-in__text')]].every(([panel, text]) => bottom(text) <= panel.clientHeight)
     && chart.clientWidth > 200 && chart.clientHeight > 110 && figure.clientHeight > 90;
 
   // The hills stand where the stylesheet puts them, or lower if the buttons would touch the name.

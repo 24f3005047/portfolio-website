@@ -26,6 +26,10 @@ h2 { font-size: 24pt; }
 .lead-in { margin-top: 20mm !important; }
 .trek, .offer { break-before: page; }
 .nail, .about, .contact, .foot { margin-top: 11mm !important; }
+.clothes { margin-top: 11mm; padding: 0; background: none; color: var(--ink); break-inside: avoid; gap: 6mm 8mm; }
+.clothes .fine, .clothes figcaption, .clothes__link { color: var(--ink-2); }
+.clothes__phones img { width: min(100%, 44mm); border-radius: 3mm; box-shadow: 0 0 0 0.3mm #999; }
+.clothes__message p:first-of-type { border: 0.3mm solid #9bc590; font-size: 10pt; }
 h2, h3 { break-after: avoid; }
 figure, .lead-in, .reel__pair, .trek, .nail, .offer li, .about, .contact, .foot { break-inside: avoid; }
 

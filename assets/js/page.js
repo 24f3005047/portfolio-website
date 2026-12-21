@@ -35,7 +35,7 @@
   const foot = $('.foot');
   const places = [['#contact', $('#contact')], ['#about', $('#about')], ['#work', $('#work')]];
   const theme = $('meta[name="theme-color"]');
-  const grounds = [[$('.contact'), '#f3ebe2'], [$('.day'), '#ebeff0'], [$('.reel'), '#000000']];
+  const grounds = [[$('.clothes'), '#2a0b5e'], [$('.nail'), '#ff8f97'], [$('.contact'), '#f3ebe2'], [$('.day'), '#ebeff0'], [$('.reel'), '#000000']];
   let lastY = scrollY;
   let waiting = 0;
 
@@ -52,7 +52,7 @@
       lastY = y;
     }
     // The browser's own bar, and what shows when you pull past either end, follow the scene.
-    const ground = grounds.find(([el]) => el.getBoundingClientRect().top <= 1);
+    const ground = grounds.find(([el]) => { const r = el.getBoundingClientRect(); return r.top <= 1 && r.bottom > 1; });
     const open = bar.classList.contains('is-solid') && !bar.classList.contains('is-away');
     const tone = !day ? '#081626' : open || !ground ? '#e8eef1' : ground[1];
     if (theme.content !== tone) theme.content = tone;
@@ -215,7 +215,7 @@
   const bytes = (b64) => Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
   const COLOURS = ['#d06a08', '#1f5f8f', '#12293c', '#2a8c7d'];      // HTML, CSS, JavaScript, Python
   const lang = bytes(D.lang);
-  const GAME = D.projects.indexOf('Stone Paper Scissors');
+  const GAME = D.game;                                // the project whose lines draw the shapes
   // One dot for each line of the game, in the colour of its language.
   const tint = [...bytes(D.project)].flatMap((p, i) => (p === GAME ? [lang[i]] : [])).sort();
   const COUNT = tint.length;

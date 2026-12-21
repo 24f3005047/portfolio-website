@@ -25,7 +25,8 @@ If a new section does not need a dot, leave the dots out of it.
 
 Languages keep their colour everywhere: HTML `#d06a08`, CSS `#1f5f8f`, JavaScript `#12293c`, Python `#2a8c7d`.
 
-Projects may bring their own colour. Sangam Fabricators is black. Nail Art Studio is pink, `#ff8f97`.
+Projects may bring their own colour. Krishna Fiber is black. Nail Art Studio is pink, `#ff8f97`. Sangam Unique
+Collection is deep purple, `#2a0b5e`, with its WhatsApp message in light green, `#dcf8c6`.
 
 ## Type
 

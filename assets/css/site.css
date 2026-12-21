@@ -239,7 +239,7 @@ p { text-wrap: pretty; }
 .gl .labels--hours li:first-child { transform: translate3d(0, 0, 0); }
 .gl .labels--hours .is-peak { top: 0; bottom: auto; font-size: 17px; color: var(--ink); transform: translate3d(calc(var(--x) - 50%), calc(var(--y) - 100% - 8px), 0); }
 
-/* ------------------------------------------------------------ Sangam Fabricators */
+/* ------------------------------------------------------------ Krishna Fiber */
 
 .lead-in { position: relative; }
 .lead-in__in {
@@ -309,6 +309,28 @@ html:not(.js) .trek__screens img + img { display: none; }
 .nail__phone { position: absolute; top: 9%; left: var(--in); width: calc((100% - var(--in)) * .2175); border-radius: clamp(14px, 2.1vw, 34px); box-shadow: 0 0 0 clamp(3px, .42vw, 7px) #2b1015; }
 .nail .link:hover { color: #2b1015; }
 
+/* Sangam Unique Collection, in its own deep purple. Two phones show the same page in English and Hindi. */
+.clothes {
+  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); grid-template-areas: 'text phones' 'message phones';
+  align-content: start; gap: clamp(36px, 4vw, 64px) clamp(32px, 5.5vw, 96px); margin-top: var(--between);
+  padding: clamp(64px, 8vw, 140px) var(--edge); background: #2a0b5e; color: #f4efff;
+}
+.clothes__text { grid-area: text; }
+.clothes__text > * + * { margin-top: 22px; }
+.clothes__text p { max-width: 30em; }
+.clothes .fine { color: #cdbfeb; }
+.clothes__phones { grid-area: phones; display: grid; grid-template-columns: 1fr 1fr; gap: clamp(14px, 2vw, 32px); align-items: start; }
+.clothes__phones figure { display: grid; justify-items: center; gap: 12px; }
+.clothes__phones figure + figure { margin-top: clamp(40px, 6vw, 110px); }
+/* Sized by width before they load, so nothing below moves; never taller than the window. */
+.clothes__phones img { width: min(100%, 86 * var(--svh) * 780 / 1688); border-radius: clamp(16px, 2vw, 32px); box-shadow: 0 0 0 1px rgb(255 255 255 / .28); }
+.clothes figcaption { color: #cdbfeb; font-size: 16px; }
+.clothes__message { grid-area: message; align-self: end; max-width: 30em; }
+.clothes__message p:first-of-type { margin-top: 12px; padding: 16px 20px 18px; border-radius: 4px 20px 20px 20px; background: #dcf8c6; color: #10201a; font-size: 16px; line-height: 1.5; overflow-wrap: anywhere; }
+.clothes__link { margin-top: 10px; color: #cdbfeb; font-size: 16px; }
+.clothes :focus-visible { outline-color: var(--lamp); }
+@media (hover: hover) { .clothes .link:hover { color: #ffb08f; } }
+
 .play { padding: var(--between) var(--edge); }
 .play__head { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 20px clamp(24px, 5vw, 90px); align-items: end; }
 .play__board { display: grid; grid-template-columns: 1fr minmax(0, 1.1fr) 1fr; align-items: start; margin-top: clamp(30px, 3.6vw, 60px); text-align: center; }
@@ -329,6 +351,7 @@ html:not(.js) .trek__screens img + img { display: none; }
 
 .offer, .about { scroll-margin-top: clamp(84px, 11vh, 130px); }
 .nail { scroll-margin-top: max(0px, 92px - 6vw); }
+.clothes { scroll-margin-top: max(0px, 88px - clamp(64px, 8vw, 140px)); }
 .about { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 36px clamp(24px, 5vw, 90px); padding: 0 var(--edge) var(--between); }
 .about__text { max-width: 60em; }
 .about .lead { font-size: clamp(24px, 2.75vw, 46px); line-height: 1.22; letter-spacing: -0.02em; }
@@ -413,7 +436,7 @@ html:not(.js) .trek__roles p + p { margin-top: 8px; }
   .peek code { font-size: 18px; }
   .peek span { font-size: 16px; }
   .peek { max-width: 680px; }
-  .reel figcaption, .log h3 + p, .log__notes { font-size: 22px; }
+  .reel figcaption, .log h3 + p, .log__notes, .clothes figcaption, .clothes__link, .clothes__message p:first-of-type { font-size: 22px; }
   .reel__say, .about .lead { font-size: 60px; }
   .log h3 { font-size: 56px; }
   .log__dots { height: 120px; }
@@ -428,6 +451,8 @@ html:not(.js) .trek__roles p + p { margin-top: 8px; }
 /* ------------------------------------------------------------ narrower and shorter windows */
 
 @media screen and (max-width: 1000px) {
+  .clothes { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'text' 'phones' 'message'; }
+  .clothes__phones { max-width: 620px; }
   .trek { grid-template-columns: minmax(0, 1fr); padding-right: 0; }
   .trek__text { padding-right: var(--edge); }
   .trek__screens { margin-left: 0; }

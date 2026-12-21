@@ -43,13 +43,14 @@ It counts every line again and updates `index.html`, `assets/js/data.js` and `as
 in `index.html` are written by hand. The tool ends by printing both, with today's figures, so you can check them.
 
 To add a project, add one line at the end of `PROJECTS`, near the top of `tools/build_data.py`, and run it again.
-Its lights, its dots and its name in the chart appear by themselves. The chart has room for five discs, so with
+Its lights, its dots and its name in the chart appear by themselves. This website's own repository is left out on
+purpose, because the site cannot count itself. The chart has room for five discs, so with
 more projects the smallest ones share the last disc.
 
 Visitors can read single lines of your code by pointing at a light. Lines that look like passwords, keys, phone
 numbers or email addresses are counted, but their text is never included.
 
-The statue has one dot for each line of Sangam Fabricators. If that number changes, the statue still works: some
+The statue has one dot for each line of Krishna Fiber. If that number changes, the statue still works: some
 dots are shared or left out.
 
 ## If something cannot run
@@ -88,7 +89,7 @@ my email addresses private" in GitHub's email settings, and use the address GitH
   Variables" and publish again.
 - Vercel's terms allow the free plan for personal or non-commercial use. If the site starts to bring you paid work,
   ask Vercel whether it still fits, or move to a paid plan.
-- The free plan includes 100 GB of traffic a month. One full visit loads about 1.8 MB, so that is about 55,000 visits.
+- The free plan includes 100 GB of traffic a month. One full visit loads about 1.9 MB, so that is about 50,000 visits.
 - The page may only load files from its own address (`Content-Security-Policy` in `vercel.json`). If you add a map, a
   form or visitor statistics from another company, add that company's address there, or the browser will block it.
 
@@ -111,5 +112,5 @@ DESIGN.md             the design rules
 
 - Typeface: [Mona Sans](https://github.com/github/mona-sans), SIL Open Font License (see `assets/fonts/mona-sans-licence.txt`).
 - Mountains in the Trekking Management screens: [photo by Daniel Leone on Unsplash](https://unsplash.com/photos/annapurna-mountain-peaks-in-nepal-g30P1zcOzXo).
-- 3D Ganesha in the Sangam Fabricators screens: [Antique Ganesha by inciprocal](https://sketchfab.com/3d-models/antique-ganesha-46f25917718e48338536689c48b160d5).
+- 3D Ganesha on the Krishna Fiber site: [Antique Ganesha by inciprocal](https://sketchfab.com/3d-models/antique-ganesha-46f25917718e48338536689c48b160d5).
 - Design guidance: [taste-skill](https://github.com/Leonxlnx/taste-skill), [Web Interface Guidelines](https://github.com/vercel-labs/web-interface-guidelines) and [awesome-design-md](https://github.com/voltagent/awesome-design-md).

@@ -36,14 +36,17 @@ import urllib.parse
 GITHUB_USER = "24f3005047"
 
 # repository name on GitHub, name shown on the site. Oldest first: the newest stands nearest on the hills.
+# This website's own repository (portfolio-website) is left out on purpose: the site cannot count itself.
 PROJECTS = [
     ("trekking-management-application-", "Trekking Management"),
     ("stone-paper-scissor-game", "Stone Paper Scissors"),
     ("tic-tac-toe-game", "Tic Tac Toe"),
     ("nail-art-studio", "Nail Art Studio"),
-    ("sangam-fabricators", "Sangam Fabricators"),
+    ("sangam-unique-collection", "Sangam Unique Collection"),
+    ("krishna-fiber", "Krishna Fiber"),
 ]
-LEAD = "sangam-fabricators"      # its lines draw the statue, and its commits are shown as a row of dots
+LEAD = "krishna-fiber"           # its lines draw the statue, and its commits are shown as a row of dots
+GAME = "stone-paper-scissor-game"  # its lines draw the shapes in the game
 MOST_DISCS = 5                   # the chart by project has room for five on a phone; the smallest share the last
 
 LANGUAGES = {".html": "HTML", ".css": "CSS", ".js": "JavaScript", ".py": "Python"}
@@ -51,6 +54,9 @@ LANG_ORDER = ["HTML", "CSS", "JavaScript", "Python"]
 
 # Generated or third-party files. They are not your lines, so they are not counted.
 SKIP_FILES = {"anime.umd.min.js", "tailwind.css"}
+
+# Folders that a project's own build writes. They hold the same lines a second time.
+SKIP_FOLDERS = {"sangam-unique-collection": ("public/",)}
 
 # These files are counted, but their text is never shown on the site.
 HIDE_TEXT_IN = {"business.js", "config.py"}
@@ -64,7 +70,7 @@ PRIVATE = re.compile(
 
 # Names and places to keep off the site, stored as hashes so they cannot be read here.
 # To add one: python -c "import hashlib; print(hashlib.sha1(b'the word in lower case').hexdigest()[:12])"
-PRIVATE_WORDS = {"57ae503f6986", "5b959c208016", "958fa78ed7d8", "d5115cbc657c"}
+PRIVATE_WORDS = {"57ae503f6986", "5b959c208016", "958fa78ed7d8", "d5115cbc657c", "34be96d512a3", "e5bed78df35c", "f3ce5040caf4"}
 
 IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -100,7 +106,7 @@ def blame(job):
 
 
 def is_private(text):
-    words = re.findall(r"[a-z-]+", urllib.parse.unquote(text).lower())
+    words = re.findall(r"[a-z-]+|[\u0900-\u097f]+", urllib.parse.unquote(text).lower())       # also Hindi words
     return bool(PRIVATE.search(text)) or any(
         hashlib.sha1(w.encode()).hexdigest()[:12] in PRIVATE_WORDS for w in words
     )
@@ -138,6 +144,8 @@ def main():
             for p, (repo, _) in enumerate(PROJECTS):
                 for path in git("ls-files", cwd=folders[repo]).splitlines():
                     ext = os.path.splitext(path)[1].lower()
+                    if path.startswith(SKIP_FOLDERS.get(repo, ())):
+                        continue
                     if ext in LANGUAGES and os.path.basename(path) not in SKIP_FILES:
                         jobs.append((p, LANG_ORDER.index(LANGUAGES[ext]), path))
             results = list(pool.map(blame, [(folders[PROJECTS[p][0]], path) for p, _, path in jobs]))
@@ -193,6 +201,8 @@ def main():
         "byLanguage": [by_lang[i] for i in range(len(LANG_ORDER))],
         "projects": [name for _, name in PROJECTS],
         "repos": [repo for repo, _ in PROJECTS],
+        "lead": lead,
+        "game": [repo for repo, _ in PROJECTS].index(GAME),
         "byProject": [by_project[i] for i in range(len(PROJECTS))],
         "discs": discs,
         "commits": len(commits),
@@ -244,14 +254,22 @@ def main():
         keys = set(re.findall(r'<li><time datetime="([\d-]+)"', html))
         dots = commit_dots([c[1].date() for c in lead_commits], keys)
         html = re.sub(r"(<!-- log\b.*?-->\n\s*).*?(\n\s*<!-- /log -->)", lambda m: m[1] + dots + m[2], html, flags=re.S)
+        # the tallest column of the chart by hour is named above it
+        peak = collections.Counter(hour).most_common(1)[0][0]
+        when = {0: "Midnight", 12: "Noon"}.get(peak, f"{peak % 12 or 12}&nbsp;{'am' if peak < 12 else 'pm'}")
+        html = re.sub(r'<li data-hour="\d+" class="is-peak"><b>[^<]*</b></li>', f'<li data-hour="{peak}" class="is-peak"><b>{when}</b></li>', html)
         page.write_text(html, "utf8", newline="\n")
 
     print(f"{total:,} lines in {len(files)} files, {len(commits)} commits, busiest hour {busiest}:00")
     for key, value in stats.items():
         print(f"  {key:16} {value}")
+    two = sum(n for _, n in by_project.most_common(2))
+    late = sum(n for h, n in collections.Counter(hour).items() if h in (23, 0, 1, 2, 3))
     print("\nTwo sentences in index.html are written by hand. Check that they are still true:")
-    print(f"  About two lines in three belong to Sangam Fabricators: now {by_project[lead] / total:.0%}")
-    print(f"  The hour before midnight has the most lines: now the hour from {collections.Counter(hour).most_common(1)[0][0]}:00")
+    print(f"  Four lines in five belong to Krishna Fiber and Sangam Unique Collection: now {two / total:.0%}, the two largest are",
+          " and ".join(PROJECTS[p][1] for p, _ in by_project.most_common(2)))
+    print(f"  Most lines came in between 11 pm and 4 am: now {late / total:.0%}")
+    print(f"  ... of my commits in the hour before midnight: the hour with the most commits is now {busiest}:00")
 
 
 if __name__ == "__main__":

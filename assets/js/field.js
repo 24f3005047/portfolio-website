@@ -5,7 +5,7 @@
   (assets/js/data.js, written by tools/build_data.py). The same points are:
     1. lights on the hills        (opening)
     2. dots in three charts       (sorted)
-    3. the statue                 (Sangam Fabricators; only that project's lines)
+    3. the statue                 (Krishna Fiber; only that project's lines)
     4. birds over the hills       (contact)
 
   The hills are real too: each ridge is a run of consecutive lines, and it rises
